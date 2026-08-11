@@ -53,17 +53,17 @@ dsh() {
   docker exec -it $(docker ps --format '{{.Names}}' | fzf) sh
 }
 alias drmi='docker rmi $(docker images --format "{{.Repository}}:{{.Tag}}" | fzf -m)'
-alias dst='docker stop $(docker ps --format "{{.Names}}" | fzf)'
+alias dst='docker stop $(docker ps --format "{{.Names}}" | fzf -m)'
 
 # podman
 psh() {
   podman exec -it $(podman ps --format '{{.Names}}' | fzf) sh
 }
 alias prmi='podman rmi $(podman images --format "{{.Repository}}:{{.Tag}}" | fzf -m)'
-alias pst='podman stop $(podman ps --format "{{.Names}}" | fzf)'
+alias pst='podman stop $(podman ps --format "{{.Names}}" | fzf -m)'
 
 # Files
-alias fn="nvim \$(fzf --preview 'bat --color=always {}')"
+alias fn="nvim \$(fzf -m --preview 'bat --color=always {}')"
 alias fcd='cd $(find . -type d | fzf)'
 alias zf='cd $(zoxide query -l | fzf --preview "ls {}")'
 fln() {
@@ -96,7 +96,7 @@ fgl() {
 }
 
 # Processes
-alias fkill='kill -9 $(ps aux | fzf | awk "{print \$2}")'
+alias fkill='kill -9 $(ps aux | fzf -m | awk "{print \$2}")'
 alias fport='lsof -i | fzf'
 
 # Manual
@@ -113,8 +113,10 @@ fssh() {
 alias fenv='env | fzf | cut -d= -f2 | pbcopy'
 funset() {
   local var
-  var=$(env | fzf | cut -d= -f1)
-  [ -n "$var" ] && unset "$var" && echo "Unset $var"
+  var=$(env | fzf -m | cut -d= -f1)
+  [ -n "$var" ] && echo "$var" | while read v; do
+    unset "$v" && echo "Unset $v"
+  done
 }
 
 ### eza
