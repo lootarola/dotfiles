@@ -9,6 +9,8 @@ BREW_DEPS := stow tmux
 BREW_DEPS_nvim := tree-sitter-cli ripgrep
 BREW_DEPS_zsh  := eza zoxide fzf ripgrep bat
 
+GIT_DEPS_tmux := https://github.com/tmux-plugins/tpm $(HOME)/.config/tmux/plugins/tpm
+
 TARGETS_aerospace := $(HOME)/.config/aerospace/aerospace.toml
 TARGETS_claude    := $(HOME)/.claude/CLAUDE.md \
 		     $(HOME)/.claude/settings.json \
@@ -25,6 +27,19 @@ define confirm
 @printf "$(1) [y/N] "; \
 read ans; \
 [ "$$ans" = y ] || [ "$$ans" = Y ] || { echo "Aborted."; exit 1; }
+endef
+
+define clone_git_deps
+@set -- $(1); \
+while [ $$# -ge 2 ]; do \
+	repo=$$1; dest=$$2; shift 2; \
+	if [ ! -d "$$dest" ]; then \
+		echo "Cloning $$repo..."; \
+		git clone "$$repo" "$$dest"; \
+	else \
+		echo "$$dest already present, skipping."; \
+	fi; \
+done
 endef
 
 install: install-deps
@@ -48,6 +63,7 @@ install-%: check-brew
 	done
 	rm -rf $(TARGETS_$(patsubst install-%,%,$@))
 	$(STOW) --restow $(patsubst install-%,%,$@)
+	$(call clone_git_deps,$(GIT_DEPS_$(patsubst install-%,%,$@)))
 
 uninstall-%:
 	$(call confirm,This will remove symlinks for $(patsubst uninstall-%,%,$@).)

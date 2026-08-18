@@ -2,3 +2,4 @@
 *.swp
 *.swo
 *~
+tmux/.config/tmux/plugins/
