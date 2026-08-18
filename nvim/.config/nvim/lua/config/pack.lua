@@ -59,6 +59,7 @@ vim.pack.add {
 
   -- Editing
   gh 'tpope/vim-sleuth',
+  gh 'tpope/vim-obsession',
   gh 'windwp/nvim-autopairs',
   gh 'echasnovski/mini.nvim',
   gh 'echasnovski/mini.diff',
