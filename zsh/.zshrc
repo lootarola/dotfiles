@@ -128,6 +128,7 @@ alias lt='ll --tree'
 alias lta='lt -a'
 
 ### General
+ulimit -Sn 32768
 export PATH="$HOME/.local/bin:$PATH"
 
 # Load completions
