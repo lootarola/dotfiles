@@ -135,6 +135,10 @@
       "rev": "f4b4ba17035aebcd222df90375c1cbb1dc4d8c5b",
       "src": "https://github.com/fatih/vim-go"
     },
+    "vim-obsession": {
+      "rev": "ed9dfc7c2cc917ace8b24f4f9f80a91e05614b63",
+      "src": "https://github.com/tpope/vim-obsession"
+    },
     "vim-sleuth": {
       "rev": "be69bff86754b1aa5adcbb527d7fcd1635a84080",
       "src": "https://github.com/tpope/vim-sleuth"

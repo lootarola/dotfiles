@@ -54,9 +54,6 @@ vim.pack.add {
   -- File management
   gh 'stevearc/oil.nvim',
 
-  -- Language specific
-  gh 'fatih/vim-go',
-
   -- Editing
   gh 'tpope/vim-sleuth',
   gh 'tpope/vim-obsession',

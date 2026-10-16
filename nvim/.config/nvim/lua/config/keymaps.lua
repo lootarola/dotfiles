@@ -30,10 +30,6 @@ function M.setup()
   vim.keymap.set('t', '<C-k>', function() nav.navigate('k') end, { desc = 'Move focus up' })
   vim.keymap.set('t', '<C-l>', function() nav.navigate('l') end, { desc = 'Move focus right' })
 
-  -- Go
-  vim.keymap.set('n', '<leader>lgt', '<cmd>GoTestFunc<CR>', { desc = 'Test Func' })
-  vim.keymap.set('n', '<leader>lgc', '<cmd>GoCoverage<CR>', { desc = 'Coverage' })
-
   -- Octo
   vim.keymap.set('n', '<leader>oa', '<cmd>Octo<CR>', { desc = 'Actions' })
   vim.keymap.set('n', '<leader>op', '<cmd>Octo pr list<CR>', { desc = 'Pull Requests' })

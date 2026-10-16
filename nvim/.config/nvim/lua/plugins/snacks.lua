@@ -205,9 +205,7 @@ vim.keymap.set('n', '<leader>gg', function()
 end, { desc = 'Lazygit' })
 
 -- LSP navigation
-vim.keymap.set('n', 'gd', function()
-  Snacks.picker.lsp_definitions()
-end, { desc = 'Goto Definition' })
+vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = 'Goto Definition' })
 vim.keymap.set('n', 'gD', function()
   Snacks.picker.lsp_declarations()
 end, { desc = 'Goto Declaration' })
