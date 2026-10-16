@@ -2,7 +2,11 @@ STOW_DIR  := $(CURDIR)
 TARGET    := $(HOME)
 STOW      := stow -v -t $(TARGET) -d $(STOW_DIR)
 
-PACKAGES  := aerospace claude ghostty nvim zsh tmux
+PACKAGES  := agents aerospace claude codex ghostty nvim zsh tmux
+
+SKILLS := $(notdir $(wildcard $(STOW_DIR)/agents/.agents/skills/*))
+PACKAGE_DEPS_claude := agents
+PACKAGE_DEPS_codex := agents
 
 BREW_DEPS := stow tmux
 
@@ -11,11 +15,17 @@ BREW_DEPS_zsh  := eza zoxide fzf ripgrep bat
 
 GIT_DEPS_tmux := https://github.com/tmux-plugins/tpm $(HOME)/.config/tmux/plugins/tpm
 
+TARGETS_agents    := $(addprefix $(HOME)/.agents/skills/,$(SKILLS))
 TARGETS_aerospace := $(HOME)/.config/aerospace/aerospace.toml
 TARGETS_claude    := $(HOME)/.claude/CLAUDE.md \
 		     $(HOME)/.claude/settings.json \
                      $(HOME)/.claude/statusline-command.sh \
-                     $(HOME)/.claude/commands/pr.md
+                     $(HOME)/.claude/commands/pr.md \
+                     $(HOME)/.claude/commands/commit.md \
+                     $(addprefix $(HOME)/.claude/skills/,$(SKILLS))
+TARGETS_codex     := $(HOME)/.codex/config.toml \
+                     $(HOME)/.codex/AGENTS.md \
+                     $(addprefix $(HOME)/.codex/skills/,$(SKILLS))
 TARGETS_ghostty   := $(HOME)/.config/ghostty
 TARGETS_nvim      := $(HOME)/.config/nvim
 TARGETS_tmux      := $(HOME)/.config/tmux
@@ -45,7 +55,7 @@ endef
 install: install-deps
 	$(call confirm,This will override existing configuration for all packages.)
 	rm -rf $(foreach pkg,$(PACKAGES),$(TARGETS_$(pkg)))
-	$(STOW) --restow $(PACKAGES)
+	$(STOW) --no-folding --restow $(PACKAGES)
 
 uninstall:
 	$(call confirm,This will remove all package symlinks.)
@@ -61,8 +71,8 @@ install-%: check-brew
 			echo "$$dep already installed."; \
 		fi; \
 	done
-	rm -rf $(TARGETS_$(patsubst install-%,%,$@))
-	$(STOW) --restow $(patsubst install-%,%,$@)
+	rm -rf $(foreach pkg,$(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@),$(TARGETS_$(pkg)))
+	$(STOW) --no-folding --restow $(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@)
 	$(call clone_git_deps,$(GIT_DEPS_$(patsubst install-%,%,$@)))
 
 uninstall-%:

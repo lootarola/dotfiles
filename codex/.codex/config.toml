@@ -1,0 +1,19 @@
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+
+[features]
+plugin_hooks = true
+
+[tui]
+status_line = ["model-with-reasoning", "context-used", "estimated-thread-cost"]
+status_line_use_colors = true
+theme = "catppuccin-frappe"
+fullscreen_transcript = false
+agents_overview_grouping = "project"
+
+[desktop]
+conversationDetailMode = "STEPS_COMMANDS"
+ambient-suggestions-enabled = true
+followUpQueueMode = "queue"
