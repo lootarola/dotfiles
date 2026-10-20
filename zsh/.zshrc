@@ -19,8 +19,8 @@ autoload -Uz _zinit
 (( ${+_comps} )) && _comps[zinit]=_zinit
 
 zinit ice compile'(pure|async).zsh' pick'async.zsh' src'pure.zsh'
+zinit light sindresorhus/pure
 zinit light-mode for \
-    sindresorhus/pure \
     zsh-users/zsh-autosuggestions \
     Aloxaf/fzf-tab
 
