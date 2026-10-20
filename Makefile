@@ -10,7 +10,7 @@ PACKAGE_DEPS_codex := agents
 
 BREW_DEPS := stow tmux
 
-BREW_DEPS_nvim := tree-sitter-cli ripgrep
+BREW_DEPS_nvim := neovim tree-sitter-cli ripgrep
 BREW_DEPS_zsh  := eza zoxide fzf ripgrep bat
 
 GIT_DEPS_tmux := https://github.com/tmux-plugins/tpm $(HOME)/.config/tmux/plugins/tpm
