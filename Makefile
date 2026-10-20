@@ -68,7 +68,8 @@ endef
 install: install-deps
 	$(call confirm,This will override existing configuration for all packages.)
 	rm -rf $(foreach pkg,$(PACKAGES),$(TARGETS_$(pkg)))
-	$(STOW) --no-folding --restow $(PACKAGES)
+	$(STOW) --restow agents
+	$(STOW) --no-folding --restow $(filter-out agents,$(PACKAGES))
 
 uninstall:
 	$(call confirm,This will remove all package symlinks.)
@@ -86,7 +87,8 @@ install-%: check-brew
 	done
 	$(call install_brew_casks,$(BREW_CASKS_$(patsubst install-%,%,$@)))
 	rm -rf $(foreach pkg,$(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@),$(TARGETS_$(pkg)))
-	$(STOW) --no-folding --restow $(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@)
+	$(if $(filter agents,$(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@)),$(STOW) --restow agents)
+	$(if $(filter-out agents,$(patsubst install-%,%,$@)),$(STOW) --no-folding --restow $(patsubst install-%,%,$@))
 	$(call clone_git_deps,$(GIT_DEPS_$(patsubst install-%,%,$@)))
 
 uninstall-%:

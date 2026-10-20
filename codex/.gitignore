@@ -3,8 +3,8 @@
 !/.codex/AGENTS.md
 !/.codex/skills/
 /.codex/skills/*
-!/.codex/skills/commit/
-!/.codex/skills/pr/
-!/.codex/skills/issue/
+!/.codex/skills/commit
+!/.codex/skills/pr
+!/.codex/skills/issue
 /.codex/skills/*/*
 !/.codex/skills/*/SKILL.md
