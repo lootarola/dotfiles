@@ -15,7 +15,9 @@ BREW_DEPS_zsh  := eza zoxide fzf ripgrep bat
 
 BREW_CASKS_aerospace := nikitabobko/tap/aerospace
 
-GIT_DEPS_tmux := https://github.com/tmux-plugins/tpm $(HOME)/.config/tmux/plugins/tpm
+GIT_DEPS_tmux := https://github.com/tmux-plugins/tpm $(HOME)/.config/tmux/plugins/tpm \
+		https://github.com/tmux-plugins/tmux-resurrect $(HOME)/.config/tmux/plugins/tmux-resurrect \
+		https://github.com/tmux-plugins/tmux-continuum $(HOME)/.config/tmux/plugins/tmux-continuum
 
 TARGETS_agents    := $(addprefix $(HOME)/.agents/skills/,$(SKILLS))
 TARGETS_aerospace := $(HOME)/.config/aerospace/aerospace.toml
@@ -70,6 +72,7 @@ install: install-deps
 	rm -rf $(foreach pkg,$(PACKAGES),$(TARGETS_$(pkg)))
 	$(STOW) --restow agents
 	$(STOW) --no-folding --restow $(filter-out agents,$(PACKAGES))
+	$(call clone_git_deps,$(foreach pkg,$(PACKAGES),$(GIT_DEPS_$(pkg))))
 
 uninstall:
 	$(call confirm,This will remove all package symlinks.)
