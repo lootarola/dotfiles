@@ -13,6 +13,8 @@ BREW_DEPS := stow tmux
 BREW_DEPS_nvim := neovim tree-sitter-cli ripgrep
 BREW_DEPS_zsh  := eza zoxide fzf ripgrep bat
 
+BREW_CASKS_aerospace := nikitabobko/tap/aerospace
+
 GIT_DEPS_tmux := https://github.com/tmux-plugins/tpm $(HOME)/.config/tmux/plugins/tpm
 
 TARGETS_agents    := $(addprefix $(HOME)/.agents/skills/,$(SKILLS))
@@ -52,6 +54,17 @@ while [ $$# -ge 2 ]; do \
 done
 endef
 
+define install_brew_casks
+@for dep in $(1); do \
+	if ! brew list --cask $$dep >/dev/null 2>&1; then \
+		echo "Installing $$dep..."; \
+		brew install --cask $$dep || exit $$?; \
+	else \
+		echo "$$dep already installed."; \
+	fi; \
+done
+endef
+
 install: install-deps
 	$(call confirm,This will override existing configuration for all packages.)
 	rm -rf $(foreach pkg,$(PACKAGES),$(TARGETS_$(pkg)))
@@ -71,6 +84,7 @@ install-%: check-brew
 			echo "$$dep already installed."; \
 		fi; \
 	done
+	$(call install_brew_casks,$(BREW_CASKS_$(patsubst install-%,%,$@)))
 	rm -rf $(foreach pkg,$(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@),$(TARGETS_$(pkg)))
 	$(STOW) --no-folding --restow $(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@)
 	$(call clone_git_deps,$(GIT_DEPS_$(patsubst install-%,%,$@)))
@@ -91,6 +105,8 @@ install-deps: check-brew
 			echo "$$dep already installed."; \
 		fi; \
 	done
+
+	$(call install_brew_casks,$(foreach pkg,$(PACKAGES),$(BREW_CASKS_$(pkg))))
 
 check-brew:
 	@if ! command -v brew >/dev/null 2>&1; then \
