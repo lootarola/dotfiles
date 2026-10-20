@@ -1,7 +1,7 @@
 theme = tokyonight
 mouse-hide-while-typing = true
 keybind = cmd+n=unbind
-font-family = "Departure Mono"
+font-family = "Departure Mono Nerd Font"
 font-variation-bold = wght=800
 window-colorspace = display-p3
 font-thicken = true
