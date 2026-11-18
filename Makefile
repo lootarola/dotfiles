@@ -2,7 +2,7 @@ STOW_DIR  := $(CURDIR)
 TARGET    := $(HOME)
 STOW      := stow -v -t $(TARGET) -d $(STOW_DIR)
 
-PACKAGES  := agents aerospace claude codex ghostty nvim zsh tmux
+PACKAGES  := agents aerospace claude codex ghostty nvim rex zsh tmux
 
 SKILLS := $(notdir $(wildcard $(STOW_DIR)/agents/.agents/skills/*))
 PACKAGE_DEPS_claude := agents
@@ -32,6 +32,7 @@ TARGETS_codex     := $(HOME)/.codex/config.toml \
                      $(addprefix $(HOME)/.codex/skills/,$(SKILLS))
 TARGETS_ghostty   := $(HOME)/.config/ghostty
 TARGETS_nvim      := $(HOME)/.config/nvim
+TARGETS_rex       := $(HOME)/.config/rex/init.lua
 TARGETS_tmux      := $(HOME)/.config/tmux
 TARGETS_zsh       := $(HOME)/.zshrc
 

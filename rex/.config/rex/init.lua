@@ -1,0 +1,6 @@
+rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
+rex.bind("ctrl+space>l", "pane.send_key", { key = "ctrl+l" })
+rex.bind("ctrl+space>s", "pane.split", { direction = "right" })
+rex.bind("ctrl+space>shift+s", "pane.split", { direction = "down" })
+rex.bind("ctrl+space>f", "session.switch")
+rex.bind("ctrl+space>c", "com.superlogical.terminal.clear")
