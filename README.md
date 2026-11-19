@@ -68,6 +68,12 @@ Install Rex separately, then run `make install-rex` to link `~/.config/rex/init.
 
 Edit the repository file to change bindings, then choose Reload Config in Rex. `Ctrl+Space` is the prefix: `f` opens the session picker, `c` clears the terminal, `s` splits right, and `Shift+s` splits down. `l` sends Ctrl+L; pressing Ctrl+Space twice sends the prefix to the terminal. Cmd+K keeps Rex’s default session picker.
 
+`Ctrl+Space` followed by `$` (`Shift+4` on a US layout) renames the session. `Ctrl+Space` followed by `,` renames the current tab.
+
+`Cmd+Q` closes the current tab, including its panes, instead of quitting Rex.
+
+`Ctrl+h/j/k/l` navigates left/down/up/right through Neovim splits, then Rex panes at the editor's edge. Rex passes these keys through to Neovim and tmux; Neovim's navigation configuration handles the handoff. `Ctrl+Space` followed by `l` still sends Ctrl+L to the terminal. If Rex is installed outside `/Applications` and its CLI is not on PATH, set `REX_BIN` to its executable.
+
 `scripts/restore-rex-appearance.sh` applies the saved appearance through Rex's CLI, including JetBrains Mono at 13 pt, font rendering, colors, cursor, padding, panes, tabs, and imported TokyoNight themes. The theme files live in `rex/.config/rex/themes`.
 
 On another Mac, run `make install-rex`, open Rex, enable Remote Control under Settings > Rex Server, and run `sh scripts/restore-rex-appearance.sh` from this repository. Changes apply live. The `rex` CLI must be on PATH; otherwise set `REX_BIN` to its executable. Set `REX_CLIENT` to a client label or ID when several Rex apps are connected.
