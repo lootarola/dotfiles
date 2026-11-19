@@ -9,6 +9,7 @@ PACKAGE_DEPS_claude := agents
 PACKAGE_DEPS_codex := agents
 
 BREW_DEPS := stow tmux
+BREW_CASKS := font-jetbrains-mono
 
 BREW_DEPS_nvim := neovim tree-sitter-cli ripgrep
 BREW_DEPS_zsh  := eza zoxide fzf ripgrep bat
@@ -89,7 +90,7 @@ install-%: check-brew
 			echo "$$dep already installed."; \
 		fi; \
 	done
-	$(call install_brew_casks,$(BREW_CASKS_$(patsubst install-%,%,$@)))
+	$(call install_brew_casks,$(BREW_CASKS) $(BREW_CASKS_$(patsubst install-%,%,$@)))
 	rm -rf $(foreach pkg,$(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@),$(TARGETS_$(pkg)))
 	$(if $(filter agents,$(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@)),$(STOW) --restow agents)
 	$(if $(filter-out agents,$(patsubst install-%,%,$@)),$(STOW) --no-folding --restow $(patsubst install-%,%,$@))
@@ -112,7 +113,7 @@ install-deps: check-brew
 		fi; \
 	done
 
-	$(call install_brew_casks,$(foreach pkg,$(PACKAGES),$(BREW_CASKS_$(pkg))))
+	$(call install_brew_casks,$(BREW_CASKS) $(foreach pkg,$(PACKAGES),$(BREW_CASKS_$(pkg))))
 
 check-brew:
 	@if ! command -v brew >/dev/null 2>&1; then \
