@@ -72,6 +72,8 @@ Edit the repository file to change bindings, then choose Reload Config in Rex. `
 
 `Cmd+Q` closes the current tab, including its panes, instead of quitting Rex.
 
+`Cmd+S` toggles the tab bar between shown and hidden on the local Mac. It reads Rex's saved toolbar visibility and applies the change through the Rex client action; it does not change the tab layout.
+
 `Ctrl+h/j/k/l` navigates left/down/up/right through Neovim splits, then Rex panes at the editor's edge. Rex passes these keys through to Neovim and tmux; Neovim's navigation configuration handles the handoff. `Ctrl+Space` followed by `l` still sends Ctrl+L to the terminal. If Rex is installed outside `/Applications` and its CLI is not on PATH, set `REX_BIN` to its executable.
 
 `scripts/restore-rex-appearance.sh` applies the saved appearance through Rex's CLI, including JetBrains Mono at 13 pt, font rendering, colors, cursor, padding, panes, tabs, and imported TokyoNight themes. The theme files live in `rex/.config/rex/themes`.

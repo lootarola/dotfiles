@@ -7,6 +7,18 @@ rex.bind("ctrl+space>c", "com.superlogical.terminal.clear")
 rex.bind("ctrl+space>shift+4", "session.rename")
 rex.bind("ctrl+space>,", "client.tab.rename")
 rex.bind("cmd+q", "client.tab.close")
+rex.action{
+  name = "toggle_tab_bar",
+  title = "Toggle Tab Bar",
+  run = function()
+    local result = assert(rex.exec({ "defaults", "read", "com.superlogical.rex", "Workspace.toolbarBehavior" }))
+    local hidden = result.ok and result.stdout:match("^hidden%s*$") ~= nil
+    rex.client.queue("client.setting.interface.toolbar.auto_hide_toolbar", {
+      value = hidden and "always_show" or "hidden",
+    })
+  end,
+}
+rex.bind("cmd+s", "toggle_tab_bar")
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   rex.bind("ctrl+" .. key, function(ctx)
     local process = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
