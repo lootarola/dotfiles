@@ -152,3 +152,17 @@ setopt HIST_FIND_NO_DUPS
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
 
+if [[ -o interactive && -t 0 && -z $TMUX && -z $NVIM && $REX_BLOCK =~ '^block:[0-9a-f-]+$' && $REX_NVIM_RESTORE_BLOCK != "$REX_BLOCK" ]]; then
+    _rex_restore_nvim() {
+        add-zsh-hook -d precmd _rex_restore_nvim
+        export REX_NVIM_RESTORE_BLOCK="$REX_BLOCK"
+        local session="${XDG_STATE_HOME:-$HOME/.local/state}/rex/nvim/$REX_BLOCK.vim"
+        if [[ -r $session ]] && (( $+commands[nvim] )); then
+            command nvim -S "$session"
+        fi
+        return 0
+    }
+    autoload -Uz add-zsh-hook
+    add-zsh-hook precmd _rex_restore_nvim
+fi
+

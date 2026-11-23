@@ -76,6 +76,8 @@ Edit the repository file to change bindings, then choose Reload Config in Rex. `
 
 `Ctrl+h/j/k/l` navigates left/down/up/right through Neovim splits, then Rex panes at the editor's edge. Rex passes these keys through to Neovim and tmux; Neovim's navigation configuration handles the handoff. `Ctrl+Space` followed by `l` still sends Ctrl+L to the terminal. If Rex is installed outside `/Applications` and its CLI is not on PATH, set `REX_BIN` to its executable.
 
+With the Neovim and zsh configs installed, Neovim tracks one session per Rex pane. When Rex restores a pane after a reboot, zsh reopens Neovim with its saved files, tabs, and splits. Start Neovim with this config at least once to create the snapshot. A normal Neovim quit clears it, and unsaved edits require Neovim's usual swap recovery.
+
 `scripts/restore-rex-appearance.sh` applies the saved appearance through Rex's CLI, including JetBrains Mono at 13 pt, font rendering, colors, cursor, padding, panes, tabs, and imported TokyoNight themes. The theme files live in `rex/.config/rex/themes`.
 
 On another Mac, run `make install-rex`, open Rex, enable Remote Control under Settings > Rex Server, and run `sh scripts/restore-rex-appearance.sh` from this repository. Changes apply live. The `rex` CLI must be on PATH; otherwise set `REX_BIN` to its executable. Set `REX_CLIENT` to a client label or ID when several Rex apps are connected.
