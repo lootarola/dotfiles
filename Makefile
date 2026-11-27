@@ -37,6 +37,8 @@ TARGETS_rex       := $(HOME)/.config/rex/init.lua
 TARGETS_tmux      := $(HOME)/.config/tmux
 TARGETS_zsh       := $(HOME)/.zshrc
 
+POST_INSTALL_rex = ("$${REX_BIN:-rex}" config reload && sh $(CURDIR)/scripts/restore-rex-appearance.sh) || echo "Rex setup skipped: enable Remote Control in Rex and rerun make install-rex."
+
 .PHONY: install uninstall install-deps check-brew
 
 define confirm
@@ -75,6 +77,7 @@ install: install-deps
 	$(STOW) --restow agents
 	$(STOW) --no-folding --restow $(filter-out agents,$(PACKAGES))
 	$(call clone_git_deps,$(foreach pkg,$(PACKAGES),$(GIT_DEPS_$(pkg))))
+	$(POST_INSTALL_rex)
 
 uninstall:
 	$(call confirm,This will remove all package symlinks.)
@@ -95,6 +98,7 @@ install-%: check-brew
 	$(if $(filter agents,$(PACKAGE_DEPS_$(patsubst install-%,%,$@)) $(patsubst install-%,%,$@)),$(STOW) --restow agents)
 	$(if $(filter-out agents,$(patsubst install-%,%,$@)),$(STOW) --no-folding --restow $(patsubst install-%,%,$@))
 	$(call clone_git_deps,$(GIT_DEPS_$(patsubst install-%,%,$@)))
+	$(POST_INSTALL_$*)
 
 uninstall-%:
 	$(call confirm,This will remove symlinks for $(patsubst uninstall-%,%,$@).)

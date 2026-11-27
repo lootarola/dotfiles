@@ -64,25 +64,11 @@ The `codex` package includes portable preferences and global instructions. Crede
 
 ## Rex
 
-Install Rex separately, then run `make install-rex` to link `~/.config/rex/init.lua` to `rex/.config/rex/init.lua` in this repository. The installer replaces the existing config file; back it up first if needed. Rex itself is not installed by this Makefile.
+> **Temporary:** Rex is in beta and can't be installed with Homebrew yet. Install the app manually before running `make install-rex`.
 
-Edit the repository file to change bindings, then choose Reload Config in Rex. `Ctrl+Space` is the prefix: `f` opens the session picker, `c` clears the terminal, `s` splits right, and `Shift+s` splits down. `l` sends Ctrl+L; pressing Ctrl+Space twice sends the prefix to the terminal. Cmd+K keeps Rex’s default session picker.
+`make install-rex` (also part of `make install`) links `~/.config/rex/init.lua`, reloads the Rex config, and applies the saved appearance with `scripts/restore-rex-appearance.sh`. Enable Remote Control under Settings > Rex Server first; otherwise the last step is skipped and the command can be rerun later. If the `rex` CLI isn't on PATH, set `REX_BIN`; set `REX_CLIENT` when several Rex apps are connected. Sidebar position, sidebar visibility, and tab icon tint must be set in the GUI.
 
-`Ctrl+Space` followed by `$` (`Shift+4` on a US layout) renames the session. `Ctrl+Space` followed by `,` renames the current tab.
-
-`Cmd+Q` closes the current tab, including its panes, instead of quitting Rex.
-
-`Cmd+S` toggles the tab bar between shown and hidden on the local Mac. It reads Rex's saved toolbar visibility and applies the change through the Rex client action; it does not change the tab layout.
-
-`Ctrl+h/j/k/l` navigates left/down/up/right through Neovim splits, then Rex panes at the editor's edge. Rex passes these keys through to Neovim and tmux; Neovim's navigation configuration handles the handoff. `Ctrl+Space` followed by `l` still sends Ctrl+L to the terminal. If Rex is installed outside `/Applications` and its CLI is not on PATH, set `REX_BIN` to its executable.
-
-With the Neovim and zsh configs installed, Neovim tracks one session per Rex pane. When Rex restores a pane after a reboot, zsh reopens Neovim with its saved files, tabs, and splits. Start Neovim with this config at least once to create the snapshot. A normal Neovim quit clears it, and unsaved edits require Neovim's usual swap recovery.
-
-`scripts/restore-rex-appearance.sh` applies the saved appearance through Rex's CLI, including JetBrains Mono at 13 pt, font rendering, colors, cursor, padding, panes, tabs, and imported TokyoNight themes. The theme files live in `rex/.config/rex/themes`.
-
-On another Mac, run `make install-rex`, open Rex, enable Remote Control under Settings > Rex Server, and run `sh scripts/restore-rex-appearance.sh` from this repository. Changes apply live. The `rex` CLI must be on PATH; otherwise set `REX_BIN` to its executable. Set `REX_CLIENT` to a client label or ID when several Rex apps are connected.
-
-`rex/.config/rex/appearance.plist` retains the complete appearance snapshot as a backup; the script does not read or write macOS preferences directly. Sidebar position, sidebar visibility, and tab icon tint have no equivalent explicit setter in the installed CLI and must be restored in the GUI. The script uses explicit values rather than toggles, so rerunning it preserves the intended settings.
+Key bindings live in `rex/.config/rex/init.lua`. With the Neovim and zsh configs installed, Neovim sessions are restored per Rex pane after a reboot.
 
 ## Uninstalling
 
