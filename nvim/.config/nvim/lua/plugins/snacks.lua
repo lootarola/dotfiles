@@ -2,7 +2,13 @@
 require('snacks').setup {
   image = { enabled = false },
   bigfile = { enabled = true, line_length = 100000 },
-  dashboard = { enabled = true },
+  dashboard = {
+    enabled = true,
+    sections = {
+      { section = 'header' },
+      { section = 'keys', gap = 1, padding = 1 },
+    },
+  },
   indent = { enabled = true },
   input = { enabled = true },
   notifier = {
